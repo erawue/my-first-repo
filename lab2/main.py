@@ -10,7 +10,6 @@ def main():
     for obj in (archer, fort, house):
         print(obj.describe())
 
-    # Полиморфизм: Fort и Archer атакуют одинаково — через Attacker.attack(unit)
     attackers = [archer, fort]
     for a in attackers:
         a.attack(archer)
