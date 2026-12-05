@@ -1,43 +1,22 @@
-from game_objects import Archer, Fort, MobileHouse, GameObject, Attacker, Moveable
+from game_objects import Archer, Fort, MobileHouse
+
 
 def main():
-    archer = Archer("Робин", 1, 1)
-    enemy = Archer("Враг", 5, 5, hp=30)
-    fort = Fort("Форт Нокс", 10, 10)
-    house = MobileHouse("Караван", 3, 3, built=False)
+    # id задаём снаружи — кто создаёт объект, тот и назначает идентификатор
+    archer = Archer(obj_id="u-001", name="Robin", x=1, y=2, hp=100)
+    fort = Fort(obj_id="b-001", name="North Fort", x=10, y=10)
+    house = MobileHouse(obj_id="b-002", name="Wheel House", x=5, y=5)
 
-    objects: list[GameObject] = [archer, enemy, fort, house]
-    print("          Объекты        ")
-    for obj in objects:
-        print(obj)
+    for obj in (archer, fort, house):
+        print(obj.describe())
 
-    print("\n          Бой        ")
-    archer.attack(enemy)
-    fort.attack(enemy)          # 30 - 10 - 25 -> враг погибает
-    print(enemy)
-    enemy.attack(archer)        # мёртвый не атакует
+    # Полиморфизм: Fort и Archer атакуют одинаково — через Attacker.attack(unit)
+    attackers = [archer, fort]
+    for a in attackers:
+        a.attack(archer)
 
-    print("\n          Движение        ")
-    archer.move(4, 4)
-    house.move(0, 0)            # не достроен
-    house.finish_construction()
-    house.move(0, 0)
-    print(archer)
-    print(house)
-
-    print("\nПолиморфизм по интерфейсам")
-    for obj in objects:
-        roles = []
-        if isinstance(obj, Attacker):
-            roles.append("Attacker")
-        if isinstance(obj, Moveable):
-            roles.append("Moveable")
-        print(f"{obj.get_name()}: {', '.join(roles) or '-'}")
-
-    try:
-        GameObject("x")
-    except TypeError as e:
-        print("\nGameObject абстрактный:", e)
+    house.move(7, 8)
+    print(house.describe())
 
 
 if __name__ == "__main__":
