@@ -1,6 +1,5 @@
 from game_objects import Archer, Fort, MobileHouse
 
-
 def main():
     # id задаём снаружи — кто создаёт объект, тот и назначает идентификатор
     archer = Archer(obj_id="u-001", name="Robin", x=1, y=2, hp=100)
