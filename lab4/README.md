@@ -24,7 +24,7 @@ lab4/
 
 **Результат запуска**
 
-![alt text](image.png)
+![alt text](image4.png)
 
 ---
  
